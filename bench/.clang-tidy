@@ -1,0 +1,5 @@
+---
+# Google Benchmark's `for (auto _ : state)` loop variable is intentionally unused.
+InheritParentConfig: true
+Checks: '-clang-analyzer-deadcode.DeadStores'
+...

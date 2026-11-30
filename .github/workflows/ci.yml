@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.preset }}
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [release, asan]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build CI image
+        run: docker build -t roadsense-ci ci
+      - name: Run shared checks
+        run: |
+          docker run --rm -u "$(id -u):$(id -g)" -e PRESET=${{ matrix.preset }} \
+            -e REPORTS=/repo/build/reports -e TICKETS=/repo/build/tickets \
+            -v "$PWD:/repo" -w /repo roadsense-ci bash scripts/ci.sh all

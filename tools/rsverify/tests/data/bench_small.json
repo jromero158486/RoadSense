@@ -1,0 +1,17 @@
+{
+  "context": {"date": "2026-11-13T00:00:00", "num_cpus": 8},
+  "benchmarks": [
+    {"name": "BM_Deskew/64", "run_name": "BM_Deskew/64", "run_type": "iteration",
+     "iterations": 10, "real_time": 8.1, "cpu_time": 8.0, "time_unit": "ms"},
+    {"name": "BM_Deskew/64", "run_name": "BM_Deskew/64", "run_type": "iteration",
+     "iterations": 10, "real_time": 8.6, "cpu_time": 8.4, "time_unit": "ms"},
+    {"name": "BM_Deskew/64", "run_name": "BM_Deskew/64", "run_type": "iteration",
+     "iterations": 10, "real_time": 7.9, "cpu_time": 7.8, "time_unit": "ms"},
+    {"name": "BM_ProjectPoints_median", "run_name": "BM_ProjectPoints", "run_type": "aggregate",
+     "aggregate_name": "median", "real_time": 460.0, "cpu_time": 455.0, "time_unit": "us"},
+    {"name": "BM_ProjectPoints_mean", "run_name": "BM_ProjectPoints", "run_type": "aggregate",
+     "aggregate_name": "mean", "real_time": 999.0, "cpu_time": 999.0, "time_unit": "us"},
+    {"name": "BM_TrajectoryAt", "run_name": "BM_TrajectoryAt", "run_type": "iteration",
+     "iterations": 1000, "real_time": 120.0, "cpu_time": 118.0, "time_unit": "ns"}
+  ]
+}

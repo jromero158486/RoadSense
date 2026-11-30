@@ -1,0 +1,36 @@
+# Build output
+build/
+build-*/
+cmake-build-*/
+out/
+compile_commands.json
+
+# KITTI and other third-party data
+/data/
+/datasets/
+/kitti/
+*.zip
+2011_*/
+
+# Generated artifacts
+artifacts/
+
+# Secrets / local env
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Python tool environments
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+# Java build output
+tools/rs-triage/target/

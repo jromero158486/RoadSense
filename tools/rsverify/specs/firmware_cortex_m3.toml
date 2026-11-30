@@ -1,0 +1,88 @@
+# Checks of embedded/target/run_firmware.sh output (firmware.json): the C99 ECU built for a
+# Cortex-M3 and run under QEMU must pass its self-test, reproduce the host replay checksum
+# bit-exactly and stay inside the resource budgets of a small microcontroller.
+name = "firmware_cortex_m3"
+
+[[check]]
+id = "firmware.qemu_exit_ok"
+component = "embedded/firmware"
+metric = "qemu_exit"
+op = "=="
+value = 0
+
+[[check]]
+id = "firmware.selftest"
+component = "embedded/firmware"
+metric = "selftest.passed"
+op = "=="
+ref = "selftest.total"
+
+[[check]]
+id = "firmware.replay_matches_host"
+component = "embedded/firmware"
+metric = "replay.checksum_matches_host"
+op = "=="
+value = true
+
+[[check]]
+id = "firmware.replay_consumed_log"
+component = "embedded/firmware"
+metric = "replay.frames_rx"
+op = "=="
+ref = "replay.frames"
+
+[[check]]
+id = "firmware.no_heap"
+component = "embedded/firmware"
+metric = "heap_symbol_count"
+op = "=="
+value = 0
+
+[[check]]
+id = "firmware.no_float"
+component = "embedded/firmware"
+metric = "float_symbol_count"
+op = "=="
+value = 0
+
+[[check]]
+id = "firmware.no_fpu_instructions"
+component = "embedded/firmware"
+metric = "fpu_instruction_count"
+op = "=="
+value = 0
+
+[[check]]
+id = "firmware.ecu_flash_budget"
+component = "embedded/firmware"
+metric = "size.ecu_text_bytes"
+op = "<="
+value = 8192
+
+[[check]]
+id = "firmware.ecu_no_static_ram"
+component = "embedded/firmware"
+metric = "size.ecu_bss_bytes"
+op = "=="
+value = 0
+
+[[check]]
+id = "firmware.ram_budget"
+component = "embedded/firmware"
+metric = "size.image_bss_bytes"
+op = "<="
+value = 4096
+
+[[check]]
+id = "firmware.stack_budget"
+component = "embedded/firmware"
+metric = "stack.high_water_bytes"
+op = "<="
+value = 2048
+
+[[check]]
+id = "firmware.stack_bounded"
+component = "embedded/firmware"
+metric = "stack.ecu_all_static"
+op = "=="
+value = true

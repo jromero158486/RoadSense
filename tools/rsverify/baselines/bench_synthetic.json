@@ -1,0 +1,25 @@
+{
+  "format": "rsverify-bench-baseline/1",
+  "note": "synthetic data, release build, 3 repetitions, pinned to one core of a shared 8-vCPU cloud VM; machine-specific, regenerate on your own machine",
+  "cpu_ms": {
+    "BM_CropPoints": 0.252216,
+    "BM_Deskew/pose_samples:16": 3.962784,
+    "BM_Deskew/pose_samples:256": 4.041215,
+    "BM_Deskew/pose_samples:64": 3.941569,
+    "BM_Deskew_Baseline": 12.588474,
+    "BM_MakeRectifyMap": 4.00684,
+    "BM_ProjectPoints": 0.339003,
+    "BM_ReadVelodyneBin/validate:0/reuse:1": 0.217847,
+    "BM_ReadVelodyneBin/validate:1/reuse:0": 1.919509,
+    "BM_ReadVelodyneBin/validate:1/reuse:1": 1.85647,
+    "BM_ReadVelodyneTxt": 15.100665,
+    "BM_ReadVelodyneTxt_Baseline": 21.745174,
+    "BM_RemapBilinear": 8.781004,
+    "BM_RemapOpenCv": 2.150573,
+    "BM_ScanResidual": 106.557088,
+    "BM_ScanResidual_Baseline": 127.024189,
+    "BM_TrajectoryAt": 3.7e-05,
+    "BM_VoxelDownsample": 2.596179,
+    "BM_VoxelDownsample_Baseline": 3.246533
+  }
+}

@@ -1,0 +1,4 @@
+# LeakSanitizer suppressions for third-party code only.
+# OpenCV's parallel_for_ backend on Ubuntu 22.04 is libtbb.so.2; its worker threads keep
+# thread-local buffers alive at process exit. The stack contains no project frames.
+leak:libtbb.so

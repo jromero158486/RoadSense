@@ -1,0 +1,156 @@
+# Checks for the committed synthetic fixture (tests/fixtures/synth_tiny). Every value below has a
+# known ground truth in the generator, so the limits are tight.
+name = "synthetic_tiny"
+
+[[check]]
+id = "io.extract_valid"
+component = "io/validation"
+metric = "validation.extract.ok"
+op = "=="
+value = true
+description = "Every extract file parses and matches its timestamps"
+
+[[check]]
+id = "io.sync_valid"
+component = "io/validation"
+metric = "validation.sync.ok"
+op = "=="
+value = true
+
+[[check]]
+id = "sync.matches_official"
+component = "preprocess/sync"
+metric = "sync.official.all_identical"
+op = "=="
+value = true
+description = "Own extract sync picks the same files as the *_sync folder"
+
+[[check]]
+id = "sync.residual_within_gate"
+component = "preprocess/sync"
+metric = "sync.max_abs_residual_ms"
+op = "<="
+value = 50.0
+
+[[check]]
+id = "trajectory.dead_reckon_consistent"
+component = "preprocess/trajectory"
+metric = "trajectory.dead_reckon_drift_m"
+op = "<"
+value = 0.01
+description = "Integrated velocity agrees with the GNSS positions (noise-free generator)"
+
+[[check]]
+id = "trajectory.no_gnss_outliers"
+component = "preprocess/filters"
+metric = "trajectory.gnss_outliers"
+op = "=="
+value = 0
+
+[[check]]
+id = "rectify.close_to_official"
+component = "geometry/rectify"
+metric = "rectification.max_mae"
+op = "<"
+value = 15.0
+description = "Own rectification vs the generator's rectified images (grey levels, 8x downscaled)"
+
+[[check]]
+id = "rectify.distortion_matters"
+component = "geometry/rectify"
+metric = "rectification.cameras[cam=2].mae"
+op = "<"
+ref = "rectification.cameras[cam=2].mae_without_distortion"
+factor = 0.5
+
+[[check]]
+id = "projection.points_in_image"
+component = "geometry/projection"
+metric = "projection.in_image"
+op = ">"
+value = 100
+
+[[check]]
+id = "player.sync_offset"
+component = "player/session"
+metric = "player.max_sync_offset_ms"
+op = "<="
+value = 50.0
+
+[[check]]
+id = "player.index_pairing_is_worse"
+component = "player/session"
+metric = "player.max_index_pairing_offset_ms"
+op = ">"
+ref = "player.max_sync_offset_ms"
+severity = "warning"
+
+[[check]]
+id = "player.frame_time"
+component = "player/session"
+metric = "player.mean_frame_ms"
+op = "<"
+value = 50.0
+severity = "warning"
+
+[[check]]
+id = "can.clean_no_errors"
+component = "embedded/can"
+metric = "can.clean.stats.errors_total"
+op = "=="
+value = 0
+
+[[check]]
+id = "can.clean_always_valid"
+component = "embedded/can"
+metric = "can.clean.valid_ratio"
+op = "=="
+value = 1.0
+
+[[check]]
+id = "can.speed_matches_oxts"
+component = "embedded/can"
+metric = "can.clean.signals.speed.max_abs_error"
+op = "<"
+value = 0.01
+
+[[check]]
+id = "can.yaw_rate_matches_oxts"
+component = "embedded/can"
+metric = "can.clean.signals.yaw_rate.max_abs_error"
+op = "<"
+value = 0.0001
+
+[[check]]
+id = "can.accel_matches_oxts"
+component = "embedded/can"
+metric = "can.clean.signals.accel_x.max_abs_error"
+op = "<"
+value = 0.001
+
+[[check]]
+id = "can.fault_detection"
+component = "embedded/can"
+metric = "can.faults.detection_rate"
+op = "=="
+value = 1.0
+
+[[check]]
+id = "can.faults_injected"
+component = "embedded/can"
+metric = "can.faults.injected"
+op = ">="
+value = 6
+
+[[check]]
+id = "can.recovers_after_faults"
+component = "embedded/can"
+metric = "can.faults.recovered"
+op = "=="
+value = true
+
+[benchmarks]
+tolerance = 0.35
+severity = "warning"
+include = ["BM_ReadVelodyneTxt", "BM_VoxelDownsample", "BM_Deskew", "BM_ScanResidual",
+           "BM_ProjectPoints", "BM_RemapBilinear"]

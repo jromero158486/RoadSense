@@ -1,0 +1,274 @@
+{
+  "schema": 1,
+  "drive": "2030_01_01_drive_0001",
+  "extract_dir": "tests/fixtures/synth_tiny/2030_01_01/2030_01_01_drive_0001_extract",
+  "validation": {
+    "extract": {
+      "ok": true,
+      "issue_count": 0,
+      "warning_count": 0,
+      "issues": [],
+      "sensors": [
+        {
+          "name": "image_00",
+          "frames": 6,
+          "files_checked": 6,
+          "rate_hz": 9.696154759255656,
+          "max_dt_s": 0.10330210000000001,
+          "points": 0
+        },
+        {
+          "name": "image_02",
+          "frames": 6,
+          "files_checked": 6,
+          "rate_hz": 9.693580266718163,
+          "max_dt_s": 0.103458959,
+          "points": 0
+        },
+        {
+          "name": "oxts",
+          "frames": 56,
+          "files_checked": 56,
+          "rate_hz": 100.01206036343918,
+          "max_dt_s": 0.010159284000000001,
+          "points": 0
+        },
+        {
+          "name": "velodyne_points",
+          "frames": 4,
+          "files_checked": 4,
+          "rate_hz": 9.698055189511441,
+          "max_dt_s": 0.10329214,
+          "points": 4928
+        }
+      ]
+    },
+    "sync": {
+      "ok": true,
+      "issue_count": 0,
+      "warning_count": 0,
+      "issues": [],
+      "sensors": [
+        {
+          "name": "image_00",
+          "frames": 4,
+          "files_checked": 4,
+          "rate_hz": 9.691787868046735,
+          "max_dt_s": 0.103259632,
+          "points": 0
+        },
+        {
+          "name": "image_02",
+          "frames": 4,
+          "files_checked": 4,
+          "rate_hz": 9.70291636546658,
+          "max_dt_s": 0.10336471400000001,
+          "points": 0
+        },
+        {
+          "name": "oxts",
+          "frames": 4,
+          "files_checked": 4,
+          "rate_hz": 9.683102180093325,
+          "max_dt_s": 0.109830008,
+          "points": 0
+        },
+        {
+          "name": "velodyne_points",
+          "frames": 4,
+          "files_checked": 4,
+          "rate_hz": 9.698055189511441,
+          "max_dt_s": 0.10329214,
+          "points": 4928
+        }
+      ]
+    }
+  },
+  "sync": {
+    "reference_frames": 6,
+    "synced_frames": 4,
+    "dropped_frames": 2,
+    "max_abs_residual_ms": 16.750315999999998,
+    "streams": [
+      {
+        "name": "image_02",
+        "matched": 4,
+        "unmatched": 0,
+        "mean_abs_residual_ms": 6.109430499999999,
+        "max_abs_residual_ms": 6.307523
+      },
+      {
+        "name": "oxts",
+        "matched": 4,
+        "unmatched": 0,
+        "mean_abs_residual_ms": 3.1129404999999997,
+        "max_abs_residual_ms": 4.921555
+      },
+      {
+        "name": "velodyne_points",
+        "matched": 4,
+        "unmatched": 2,
+        "mean_abs_residual_ms": 16.597181,
+        "max_abs_residual_ms": 16.750315999999998
+      }
+    ],
+    "official": {
+      "official_frames": 4,
+      "common_frames": 4,
+      "identical_frames": 4,
+      "unmapped": 0,
+      "all_identical": true
+    }
+  },
+  "trajectory": {
+    "packets": 56,
+    "duration_s": 0.549933676,
+    "path_length_m": 4.3994692444212795,
+    "dead_reckon_drift_m": 3.8809662127163363e-07,
+    "mercator_max_diff_m": 0.007298374823558045,
+    "gnss_outliers": 0
+  },
+  "rectification": {
+    "max_mae": 7.534568748570122,
+    "cameras": [
+      {
+        "cam": 0,
+        "mae": 7.109814687714482,
+        "mae_without_distortion": 38.92683596431023,
+        "valid_pixels": 7285
+      },
+      {
+        "cam": 2,
+        "mae": 7.534568748570122,
+        "mae_without_distortion": 40.425989476092425,
+        "valid_pixels": 7285
+      }
+    ]
+  },
+  "projection": {
+    "sweep_points": 1229,
+    "in_image": 163,
+    "in_image_fraction": 0.13262815296989422
+  },
+  "deskew": {
+    "pairs": 1,
+    "gap": 3,
+    "raw_median_m": 0.1226787714432458,
+    "deskewed_median_m": 0.1258545213713085,
+    "wrong_spin_median_m": 0.13678239641454729,
+    "max_correction_m": 0.5872272253036499
+  },
+  "player": {
+    "frames": 6,
+    "frames_run": 6,
+    "warnings": 2,
+    "mean_frame_ms": 0.3409093333333333,
+    "max_frame_ms": 0.402266,
+    "max_sync_offset_ms": 16.750316,
+    "max_index_pairing_offset_ms": 119.96134100000002
+  },
+  "can": {
+    "cycles": 55,
+    "frames": 110,
+    "clean": {
+      "steps": 55,
+      "steps_all_valid": 55,
+      "valid_ratio": 1,
+      "checksum": "0xE9D1AABD",
+      "stats": {
+        "frames_rx": 110,
+        "crc_errors": 0,
+        "repeated": 0,
+        "lost_frames": 0,
+        "wrong_sequence": 0,
+        "timeouts": 0,
+        "range_errors": 0,
+        "gradient_errors": 0,
+        "queue_overflows": 0,
+        "fault_entries": 0,
+        "errors_total": 0
+      },
+      "signals": {
+        "speed": {
+          "samples": 55,
+          "max_abs_error": 0,
+          "rms_error": 0,
+          "filter_max_abs_error": 0,
+          "filter_rms_error": 0
+        },
+        "yaw_rate": {
+          "samples": 55,
+          "max_abs_error": 5.022093971579489e-05,
+          "rms_error": 3.0121407423150432e-05,
+          "filter_max_abs_error": 0.0007688810048873812,
+          "filter_rms_error": 0.00044266322599045263
+        },
+        "accel_x": {
+          "samples": 55,
+          "max_abs_error": 0.0004699661714312603,
+          "rms_error": 0.0002637096727431121,
+          "filter_max_abs_error": 0.04184747066989066,
+          "filter_rms_error": 0.024168941067161068
+        },
+        "accel_y": {
+          "samples": 55,
+          "max_abs_error": 0.0004968685489694646,
+          "rms_error": 0.00028526392324863223,
+          "filter_max_abs_error": 0.05017311627788923,
+          "filter_rms_error": 0.027472661900123197
+        }
+      }
+    },
+    "faults": {
+      "seed": 1,
+      "campaign_cycles": 440,
+      "frames": 868,
+      "injected": 8,
+      "detected": 8,
+      "detection_rate": 1,
+      "recovered": true,
+      "steps_not_valid": 46,
+      "checksum": "0x7285A5E4",
+      "stats": {
+        "frames_rx": 868,
+        "crc_errors": 2,
+        "repeated": 3,
+        "lost_frames": 6,
+        "wrong_sequence": 2,
+        "timeouts": 1,
+        "range_errors": 1,
+        "gradient_errors": 1,
+        "queue_overflows": 0,
+        "fault_entries": 4,
+        "errors_total": 20
+      },
+      "by_kind": {
+        "bit_flip": {
+          "injected": 2,
+          "detected": 2
+        },
+        "short_loss": {
+          "injected": 2,
+          "detected": 2
+        },
+        "timeout": {
+          "injected": 1,
+          "detected": 1
+        },
+        "frozen_counter": {
+          "injected": 1,
+          "detected": 1
+        },
+        "implausible": {
+          "injected": 1,
+          "detected": 1
+        },
+        "value_jump": {
+          "injected": 1,
+          "detected": 1
+        }
+      }
+    }
+  },
+  "elapsed_s": 0.01219893
+}

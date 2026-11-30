@@ -1,0 +1,172 @@
+# Checks for KITTI raw drive 2011_09_26_drive_0001 (not in Git; KITTI_RAW_DIR). Limits come from
+# the pipeline results with margin; they catch regressions, not small numeric drift.
+name = "kitti_2011_09_26_drive_0001"
+
+[[check]]
+id = "io.extract_valid"
+component = "io/validation"
+metric = "validation.extract.ok"
+op = "=="
+value = true
+
+[[check]]
+id = "io.sync_valid"
+component = "io/validation"
+metric = "validation.sync.ok"
+op = "=="
+value = true
+
+[[check]]
+id = "sync.matches_official"
+component = "preprocess/sync"
+metric = "sync.official.identical_frames"
+op = "=="
+value = 108
+description = "All 108 official frames reproduced from the extract"
+
+[[check]]
+id = "sync.residual_within_gate"
+component = "preprocess/sync"
+metric = "sync.max_abs_residual_ms"
+op = "<="
+value = 50.0
+
+[[check]]
+id = "trajectory.length"
+component = "preprocess/trajectory"
+metric = "trajectory.path_length_m"
+between = [105.0, 120.0]
+
+[[check]]
+id = "trajectory.dead_reckon_consistent"
+component = "preprocess/trajectory"
+metric = "trajectory.dead_reckon_drift_m"
+op = "<"
+value = 2.0
+
+[[check]]
+id = "trajectory.projection_agreement"
+component = "preprocess/geodesy"
+metric = "trajectory.mercator_max_diff_m"
+op = "<"
+value = 0.5
+
+[[check]]
+id = "rectify.close_to_official"
+component = "geometry/rectify"
+metric = "rectification.max_mae"
+op = "<"
+value = 3.0
+description = "Own rectification vs KITTI's rectified images, mean grey-level difference"
+
+[[check]]
+id = "rectify.distortion_matters"
+component = "geometry/rectify"
+metric = "rectification.cameras[cam=2].mae"
+op = "<"
+ref = "rectification.cameras[cam=2].mae_without_distortion"
+factor = 0.2
+
+[[check]]
+id = "projection.points_in_image"
+component = "geometry/projection"
+metric = "projection.in_image"
+op = ">"
+value = 15000
+
+[[check]]
+id = "deskew.improves_consistency"
+component = "geometry/deskew"
+metric = "deskew.deskewed_median_m"
+op = "<"
+ref = "deskew.raw_median_m"
+
+[[check]]
+id = "deskew.wrong_spin_is_worse"
+component = "geometry/deskew"
+metric = "deskew.wrong_spin_median_m"
+op = ">"
+ref = "deskew.deskewed_median_m"
+
+[[check]]
+id = "deskew.correction_magnitude"
+component = "geometry/deskew"
+metric = "deskew.max_correction_m"
+between = [0.3, 1.5]
+description = "About 10 m/s over a 0.1 s sweep"
+
+[[check]]
+id = "player.sync_offset"
+component = "player/session"
+metric = "player.max_sync_offset_ms"
+op = "<"
+value = 25.0
+
+[[check]]
+id = "player.frame_time"
+component = "player/session"
+metric = "player.mean_frame_ms"
+op = "<"
+value = 150.0
+severity = "warning"
+description = "Read + all stages per frame; KITTI plays at 10 Hz"
+
+[[check]]
+id = "can.clean_no_errors"
+component = "embedded/can"
+metric = "can.clean.stats.errors_total"
+op = "=="
+value = 0
+
+[[check]]
+id = "can.clean_always_valid"
+component = "embedded/can"
+metric = "can.clean.valid_ratio"
+op = "=="
+value = 1.0
+
+[[check]]
+id = "can.speed_matches_oxts"
+component = "embedded/can"
+metric = "can.clean.signals.speed.max_abs_error"
+op = "<"
+value = 0.01
+
+[[check]]
+id = "can.yaw_rate_matches_oxts"
+component = "embedded/can"
+metric = "can.clean.signals.yaw_rate.max_abs_error"
+op = "<"
+value = 0.0001
+
+[[check]]
+id = "can.accel_matches_oxts"
+component = "embedded/can"
+metric = "can.clean.signals.accel_x.max_abs_error"
+op = "<"
+value = 0.001
+
+[[check]]
+id = "can.fault_detection"
+component = "embedded/can"
+metric = "can.faults.detection_rate"
+op = "=="
+value = 1.0
+
+[[check]]
+id = "can.faults_injected"
+component = "embedded/can"
+metric = "can.faults.injected"
+op = ">="
+value = 18
+
+[[check]]
+id = "can.recovers_after_faults"
+component = "embedded/can"
+metric = "can.faults.recovered"
+op = "=="
+value = true
+
+[benchmarks]
+tolerance = 0.35
+severity = "warning"
